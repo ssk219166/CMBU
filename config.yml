@@ -1,0 +1,41 @@
+backend:
+  name: git-gateway
+  branch: main   # or master
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+site_url: https://cmbulive.netlify.app
+display_url: https://cmbulive.netlify.app
+
+collections:
+
+  - name: "news"
+    label: "News"
+    folder: "content/news"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Image", name: "image", widget: "image" }
+      - { label: "Description", name: "body", widget: "markdown" }
+
+  - name: "live"
+    label: "Live Stream"
+    files:
+      - label: "Live Settings"
+        name: "live"
+        file: "content/live/live.md"
+        fields:
+          - { label: "YouTube Embed Link", name: "youtube", widget: "string" }
+          - { label: "Status", name: "status", widget: "select", options: ["live", "offline", "upcoming"] }
+
+  - name: "team"
+    label: "Team Members"
+    folder: "content/team"
+    create: true
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Position", name: "position", widget: "string" }
+      - { label: "Photo", name: "photo", widget: "image" }

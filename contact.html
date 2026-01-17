@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | CMBU</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e10600;
+  --dark:#0b0b0b;
+  --card:#151515;
+  --gray:#b5b5b5;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:var(--dark);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ================= LOADER ================= */
+#loader{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:var(--dark);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+  transition:opacity 0.5s ease;
+}
+
+.loader-content{
+  text-align:center;
+  color:#fff;
+}
+
+.loader-logo{
+  font-size:50px;
+  font-weight:600;
+  color:var(--red);
+  letter-spacing:4px;
+  margin-bottom:10px;
+  animation:fadeInUp 1s ease forwards;
+}
+
+.loader-line{
+  width:60px;
+  height:4px;
+  background:var(--red);
+  margin:10px auto;
+  animation:scaleLine 1s infinite;
+}
+
+.loader-text{
+  color:var(--gray);
+  margin-top:10px;
+  font-size:16px;
+  animation:fadeInUp 1s ease forwards;
+}
+
+@keyframes scaleLine{
+  0%,100%{transform:scaleX(0);}
+  50%{transform:scaleX(1);}
+}
+
+@keyframes fadeInUp{
+  0%{opacity:0; transform:translateY(20px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+
+/* ================= HEADER ================= */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 60px;
+  background:#0a0a0a;
+  border-bottom:1px solid #1f1f1f;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  font-size:26px;
+  font-weight:600;
+  color:var(--red);
+  letter-spacing:3px;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:25px;
+  font-size:14px;
+}
+
+nav a.active{
+  color:var(--red);
+}
+
+/* ================= HERO ================= */
+.hero{
+  text-align:center;
+  padding:100px 30px 60px;
+  background:linear-gradient(180deg,#0b0b0b,#111);
+}
+
+.hero h1{
+  font-size:40px;
+  color:var(--red);
+}
+
+.hero p{
+  margin-top:10px;
+  font-size:16px;
+  color:var(--gray);
+  max-width:700px;
+  margin-inline:auto;
+}
+
+/* ================= CONTACT SECTION ================= */
+.section{
+  max-width:900px;
+  margin:auto;
+  padding:60px 30px;
+}
+
+.section h2{
+  font-size:28px;
+  margin-bottom:20px;
+  color:#fff;
+  text-align:center;
+}
+
+.section p.subtitle{
+  text-align:center;
+  color:var(--gray);
+  margin-bottom:40px;
+}
+
+/* Contact Form */
+.contact-form{
+  background:var(--card);
+  padding:30px;
+  border-radius:16px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:15px;
+  border-radius:8px;
+  border:1px solid #333;
+  background:#0b0b0b;
+  color:#fff;
+  font-size:14px;
+  resize:none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+  outline:none;
+  border-color:var(--red);
+}
+
+.contact-form button{
+  background:var(--red);
+  color:#fff;
+  padding:15px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.contact-form button:hover{
+  background:#c70000;
+}
+
+/* ================= CONTACT INFO ================= */
+.contact-info{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  margin-top:50px;
+  gap:20px;
+}
+
+.contact-card{
+  flex:1 1 45%;
+  background:var(--card);
+  padding:25px;
+  border-radius:12px;
+  text-align:center;
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.contact-card h3{
+  color:var(--red);
+  margin-bottom:10px;
+}
+
+.contact-card p a{
+  color:#fff;
+  text-decoration:none;
+}
+
+.contact-card p a:hover{
+  text-decoration:underline;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:35px;
+  border-top:1px solid #1f1f1f;
+  font-size:13px;
+  color:var(--gray);
+  margin-top:50px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  header{padding:15px 25px}
+  nav a{margin-left:15px}
+  .hero h1{font-size:32px}
+  .contact-info{flex-direction:column}
+  .contact-card{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">CMBU</div>
+    <div class="loader-line"></div>
+    <p class="loader-text">Cambrians Media & Broadcasting Unit</p>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">CMBU</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="crew.html">Crew</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="live.html">Live</a>
+    <a href="annual-report.html"> Annual Report</a>
+    <a href="contact.html" class="active">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Contact Cambrians Media & Broadcasting Unit</h1>
+  <p>The official communication channel of Prince of Wales’ College</p>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section">
+  <h2>Get in Touch</h2>
+  <p class="subtitle">We’re here to answer your queries, feedback, and collaboration requests.</p>
+
+  <!-- Contact Form -->
+  <form class="contact-form" action="submit_form.php" method="POST">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <input type="text" name="subject" placeholder="Subject" required>
+    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Submit Message</button>
+  </form>
+
+  <!-- Contact Info -->
+  <div class="contact-info">
+    <div class="contact-card">
+      <h3>Email</h3>
+      <p><a href="mailto:info@cmbru.lk">info@cmbru.lk</a></p>
+    </div>
+    <div class="contact-card">
+      <h3>Phone</h3>
+      <p><a href="tel:+94771234567">+94 77 123 4567</a></p>
+    </div>
+    <div class="contact-card">
+      <h3>Address</h3>
+      <p>Prince of Wales’ College, Colombo, Sri Lanka</p>
+    </div>
+    <div class="contact-card">
+      <h3>Social Media</h3>
+      <p>
+        <a href="#">Facebook</a> | 
+        <a href="#">Instagram</a> | 
+        <a href="#">YouTube</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+© Prince of Wales’ College – Cambrians Media & Broadcasting Unit<br>
+Official Student Media Organization
+</footer>
+
+<!-- LOADER SCRIPT -->
+<script>
+window.addEventListener("load", function(){
+  // Keep loader visible for 3 seconds (3000ms)
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.style.opacity = '0';
+    // Remove loader from DOM after fade-out transition (0.5s)
+    setTimeout(() => { loader.style.display = 'none'; }, 500);
+  }, 3000); // 3 seconds delay
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CMBU Annual Report | Prince of Wales’ College</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --red:#e10600;
+  --dark:#0b0b0b;
+  --card:#151515;
+  --gray:#b5b5b5;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:var(--dark);color:#fff}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 60px;
+  background:#0a0a0a;
+  border-bottom:1px solid #1f1f1f;
+}
+.logo{color:var(--red);font-size:26px;font-weight:600;letter-spacing:3px}
+nav a{color:#fff;text-decoration:none;margin-left:22px;font-size:14px}
+nav a.active{color:var(--red)}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:90px 25px 70px;
+}
+.hero h1{color:var(--red);font-size:40px}
+.hero p{color:var(--gray);margin-top:8px}
+
+/* SECTION */
+.section{
+  max-width:1000px;
+  margin:auto;
+  padding:60px 25px;
+}
+.section h2{margin-bottom:15px}
+.section p,li{color:var(--gray);line-height:1.9}
+
+/* SELECT */
+.select-box{
+  margin:25px 0;
+}
+select{
+  background:#111;
+  color:#fff;
+  padding:10px 15px;
+  border:1px solid #333;
+  border-radius:6px;
+}
+
+/* CARD */
+.card{
+  background:var(--card);
+  padding:30px;
+  border-radius:14px;
+  margin-top:30px;
+}
+
+/* DOWNLOAD */
+.download{
+  display:inline-block;
+  margin-top:25px;
+  padding:12px 25px;
+  background:var(--red);
+  color:#fff;
+  text-decoration:none;
+  border-radius:8px;
+  font-size:14px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  border-top:1px solid #1f1f1f;
+  font-size:13px;
+  color:var(--gray);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CMBU</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="annual-report.html" class="active">Annual Report</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Annual Report</h1>
+  <p>Cambrians Media & Broadcasting Unit – Prince of Wales’ College</p>
+</section>
+
+<section class="section">
+
+  <div class="select-box">
+    <label>Select Year:</label><br>
+    <select id="yearSelect"></select>
+  </div>
+
+  <div class="card">
+    <h2 id="title"></h2>
+    <p id="content"></p>
+
+    <a id="pdfLink" class="download" target="_blank">Download Annual Report (PDF)</a>
+  </div>
+
+</section>
+
+<footer>
+© Prince of Wales’ College – Cambrians Media & Broadcasting Unit
+</footer>
+
+<script>
+const data = JSON.parse(localStorage.getItem("cmbuReports")) || {};
+getDoc(doc(db,"reports","2025"))
+
+const yearSelect = document.getElementById("yearSelect");
+const title = document.getElementById("title");
+const content = document.getElementById("content");
+const pdfLink = document.getElementById("pdfLink");
+
+Object.keys(data).forEach(year=>{
+  const opt=document.createElement("option");
+  opt.value=year;
+  opt.textContent=year;
+  yearSelect.appendChild(opt);
+});
+
+function loadReport(year){
+  if(!data[year]) return;
+  title.textContent = "Annual Report – " + year;
+  content.textContent = data[year].text;
+  pdfLink.href = data[year].pdf;
+}
+getDoc(doc(db,"reports","2025"))
+
+yearSelect.onchange = ()=>loadReport(yearSelect.value);
+if(yearSelect.value) loadReport(yearSelect.value);
+</script>
+
+</body>
+</html>
